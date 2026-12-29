@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses a commit on main, and one that does not pass the checks.
+if [ "$(git branch --show-current)" = main ]; then
+    echo "pre-commit: main only changes through a pull request. Create a branch first." >&2
+    exit 1
+fi
+
+echo "pre-commit: node scripts/check.mjs"
+if ! node scripts/check.mjs; then
+    echo "pre-commit: checks failed; nothing was committed." >&2
+    exit 1
+fi

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Refuses a push to main, and one that does not pass the checks that the CI runs (.github/workflows/ci.yml).
+while read -r _ _ remote_ref _; do
+    if [ "$remote_ref" = refs/heads/main ]; then
+        echo "pre-push: main only changes through a pull request; nothing was pushed." >&2
+        exit 1
+    fi
+done
+
+# The checks read the files on disk, so these have to be the ones being pushed.
+if [ -n "$(git status --porcelain)" ]; then
+    echo "pre-push: commit, stash or ignore these changes first; nothing was pushed." >&2
+    git status --short >&2
+    exit 1
+fi
+
+echo "pre-push: node scripts/check.mjs"
+if ! node scripts/check.mjs; then
+    echo "pre-push: checks failed; nothing was pushed." >&2
+    exit 1
+fi

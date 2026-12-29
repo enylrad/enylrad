@@ -1,4 +1,7 @@
-<!-- The banner is drawn by scripts/banner.mjs: change it there and run `node scripts/banner.mjs`. -->
+<!--
+The banner is drawn by scripts/banner.mjs: change it there and run `node scripts/banner.mjs`. It needs Node.js 24.
+Once after cloning, turn on the git hooks: `git config core.hooksPath .githooks`. They run `node scripts/check.mjs`.
+-->
 
 <div align="center">
 

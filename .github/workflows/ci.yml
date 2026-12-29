@@ -1,0 +1,31 @@
+# The same checks as the hooks (.githooks), on a clean machine, for every pull request and on main.
+# `checks` is the status check for a ruleset of main to require before a merge.
+name: CI
+
+on:
+  # No branch filter: a stacked pull request is checked too. When its base is merged GitHub moves it to main without
+  # starting a run, so the one it already has is what lets it merge.
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/check.mjs

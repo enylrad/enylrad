@@ -191,6 +191,14 @@ function drawBanner(theme) {
   ].join('\n');
 }
 
-for (const [name, theme] of Object.entries(THEMES)) {
-  writeFileSync(new URL(`../assets/banner-${name}.svg`, import.meta.url), drawBanner(theme));
+// Each banner with the file it goes to, for scripts/check.mjs to compare them without writing anything.
+export function drawBanners() {
+  return Object.entries(THEMES).map(([name, theme]) => ({
+    file: new URL(`../assets/banner-${name}.svg`, import.meta.url),
+    svg: drawBanner(theme),
+  }));
+}
+
+if (import.meta.main) {
+  for (const { file, svg } of drawBanners()) writeFileSync(file, svg);
 }

@@ -66,7 +66,7 @@ Apps, a library and game addons, from the first sketch to the store.
 | --- | --- | --- |
 | [Azucarillo](https://github.com/enylrad/Azucarillo) | Tells a child with type 1 diabetes where the next insulin injection goes. Not a medical device. | Kotlin, Compose |
 | [Luzhora](https://github.com/enylrad/luzhora) | Spain's electricity tariff period and live PVPC prices. On [Google Play](https://play.google.com/store/apps/details?id=es.enylrad.luzhora). | Kotlin, Compose |
-| [Trivial: La Última y Apago](https://dperez.dev/luya/) | Video game trivia that works offline. On [Google Play](https://play.google.com/store/apps/details?id=es.enylrad.luya). | KMP, Compose Multiplatform |
+| [Trivial: La Última y Apago](https://dperez.dev/luya/) | Video game trivia that works offline. On [Google Play](https://play.google.com/store/apps/details?id=es.enylrad.luya), coming soon to iPhone and iPad. | KMP, Compose Multiplatform |
 | [nearby-rooms](https://github.com/enylrad/nearby-rooms) | Rooms between nearby Android phones and iPhones, with no internet. In alpha. | KMP library |
 
 ## World of Warcraft addons

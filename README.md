@@ -75,7 +75,7 @@ Apps, a library and game addons, from the first sketch to the store.
 | --- | --- |
 | [XPLedger](https://github.com/enylrad/XPLedger) | Experience per hour, time to level and the leveling history of every character. |
 | [OMW?](https://github.com/enylrad/OMW) | Who is really on the way to the dungeon, and how long they need. |
-| [This One!](https://github.com/enylrad/assistant-button-visualizer) | The spell the Assistant Button suggests, anywhere on the screen. Formerly Assistant Button Visualizer. |
+| [This One!](https://github.com/enylrad/ThisOne) | The spell the Assistant Button suggests, anywhere on the screen. Formerly Assistant Button Visualizer. |
 | [Theatrics](https://github.com/enylrad/Theatrics) | A radial wheel for roleplay: emotes, voice lines and chat languages one key away. Formerly RolePing. |
 | [AddonCheckup](https://github.com/enylrad/AddonCheckup) | Which addons freeze the game when you log in, and how much each one weighs. |
 
